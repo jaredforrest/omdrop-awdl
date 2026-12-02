@@ -31,7 +31,7 @@ import subprocess
 import sys
 import time
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
+TOOLS = os.path.dirname(os.path.realpath(__file__))
 HELPER = os.path.join(TOOLS, "omdrop-discoverable")
 SENDER = os.path.join(TOOLS, "airdrop-send.py")
 ADVERTISER = os.path.join(TOOLS, "ble-airdrop-adv.py")
