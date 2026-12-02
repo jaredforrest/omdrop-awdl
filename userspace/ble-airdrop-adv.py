@@ -199,7 +199,7 @@ def main():
     ap.add_argument('--seconds', type=int, default=120)
     ap.add_argument('--interval-ms', type=int, default=100)
     ap.add_argument('--broadcast', action='store_true', help='non-connectable (default: connectable, like Apple)')
-    ap.add_argument('--adapter', default='hci0')
+    ap.add_argument('--adapter', default=os.environ.get('OMDROP_BLE_ADAPTER', 'hci0'))
     a = ap.parse_args()
     if a.hashes and a.hashes_from_record:
         raise SystemExit('--hashes and --hashes-from-record are mutually exclusive')
