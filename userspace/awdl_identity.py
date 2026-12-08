@@ -499,3 +499,12 @@ def resolve_identity(*, keys=None, computer_name=None, create=True):
     except OSError:
         raise IdentityError('disk-record-unreadable') from None
     return Identity('disk', certificate=certificate, key=key, record_data=record_data)
+
+
+if __name__ == '__main__':
+    import argparse
+
+    parser = argparse.ArgumentParser(description='Provision the invoking user identity')
+    parser.add_argument('--computer-name', required=True)
+    arguments = parser.parse_args()
+    resolve_identity(computer_name=arguments.computer_name)
